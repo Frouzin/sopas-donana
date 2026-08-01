@@ -1,0 +1,18 @@
+<section id="como" class="section como">
+  <div class="wrap">
+    <header class="como__head">
+      <p class="eyebrow">É rapidinho</p>
+      <h2>Como pedir a sua sopa</h2>
+    </header>
+
+    <ol class="passos">
+      @for (p of passos; track p.n) {
+        <li class="passo">
+          <span class="passo__n">{{ p.n }}</span>
+          <h3>{{ p.t }}</h3>
+          <p>{{ p.d }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

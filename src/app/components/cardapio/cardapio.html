@@ -1,0 +1,35 @@
+<section id="sopas" class="section cardapio">
+  <div class="wrap">
+    <header class="cardapio__head">
+      <p class="eyebrow">Todos os sabores</p>
+      <h2>Escolha a sua sopa</h2>
+      <p class="cardapio__sub">
+        Feitas em pequenas panelas, com ingredientes selecionados. Toque em
+        <strong>“Adicionar”</strong> para montar o seu pedido.
+      </p>
+    </header>
+
+    @if (mostrarFiltros) {
+      <div class="filtros" role="tablist" aria-label="Filtrar sopas por categoria">
+        @for (c of categorias; track c.id) {
+          <button
+            class="filtro"
+            role="tab"
+            [class.filtro--ativo]="filtro() === c.id"
+            [attr.aria-selected]="filtro() === c.id"
+            (click)="selecionar(c.id)">
+            <span aria-hidden="true">{{ c.emoji }}</span> {{ c.nome }}
+          </button>
+        }
+      </div>
+    }
+
+    <div class="grade">
+      @for (s of sopas(); track s.id) {
+        <app-soup-card [soup]="s" />
+      } @empty {
+        <p class="vazio-cat">Nenhuma sopa nesta categoria por enquanto. 🥣</p>
+      }
+    </div>
+  </div>
+</section>

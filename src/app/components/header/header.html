@@ -1,0 +1,33 @@
+<header class="cab">
+  <div class="wrap cab__inner">
+    <a class="marca" href="#topo" (click)="fecharMenu()">
+      <span class="marca__pote" aria-hidden="true">🍲</span>
+      <span class="marca__txt">Sopas <strong>Donana</strong></span>
+    </a>
+
+    <nav class="cab__nav" [class.aberto]="menuAberto()" aria-label="Menu principal">
+      <a href="#sopas" (click)="fecharMenu()">Sopas</a>
+      <a href="#como" (click)="fecharMenu()">Como funciona</a>
+      <a href="#sobre" (click)="fecharMenu()">Sobre</a>
+      <a class="cab__wa" [href]="waGeral" target="_blank" rel="noopener" (click)="fecharMenu()">WhatsApp</a>
+    </nav>
+
+    <div class="cab__acoes">
+      <button class="pedido-btn" (click)="order.abrirGaveta()" aria-label="Abrir meu pedido">
+        <span aria-hidden="true">🛒</span>
+        <span class="pedido-btn__txt">Pedido</span>
+        @if (order.totalItens() > 0) {
+          <span class="badge">{{ order.totalItens() }}</span>
+        }
+      </button>
+      <button
+        class="hamburguer"
+        (click)="alternarMenu()"
+        [class.ativo]="menuAberto()"
+        [attr.aria-expanded]="menuAberto()"
+        aria-label="Abrir menu de navegação">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>

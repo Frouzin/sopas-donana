@@ -1,0 +1,50 @@
+.rodape { background: var(--azul); color: var(--creme); padding-top: clamp(3rem, 6vw, 5rem); }
+
+.rodape__topo {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2.5rem;
+  padding-bottom: 2.5rem;
+  align-items: center;
+}
+.rodape__cta { display: flex; flex-direction: column; gap: .8rem; align-items: flex-start; }
+.rodape__cta h2 { color: var(--creme); }
+.rodape__cta p { color: rgba(251, 243, 228, .8); }
+
+.rodape__info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1.4rem;
+}
+.rodape__rot {
+  font-family: var(--f-mono);
+  font-weight: 700;
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--dourado-clr);
+  margin-bottom: .3rem;
+}
+.rodape__dado { font-family: var(--f-display); font-size: 1.15rem; font-weight: 700; color: var(--creme); }
+a.rodape__dado:hover { color: var(--dourado-clr); }
+
+.rodape__base {
+  border-top: 1px solid rgba(251, 243, 228, .16);
+  padding: 1.6rem 0 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem 1.5rem;
+}
+.rodape__marca { font-family: var(--f-display); font-size: 1.2rem; font-weight: 700; color: var(--creme); }
+.rodape__marca strong { color: var(--dourado-clr); }
+.rodape__nota, .rodape__copy {
+  font-family: var(--f-mono);
+  font-size: .74rem;
+  color: rgba(251, 243, 228, .6);
+}
+
+@media (max-width: 760px) {
+  .rodape__topo { grid-template-columns: 1fr; }
+}

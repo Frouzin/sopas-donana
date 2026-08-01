@@ -1,0 +1,50 @@
+@if (order.gaveta()) {
+  <div class="gaveta">
+    <button class="gaveta__fundo" (click)="order.fecharGaveta()" aria-label="Fechar pedido" tabindex="-1"></button>
+
+    <aside class="gaveta__painel" role="dialog" aria-modal="true" aria-label="Meu pedido">
+      <header class="gaveta__cab">
+        <h2>Meu pedido</h2>
+        <button class="gaveta__fechar" (click)="order.fecharGaveta()" aria-label="Fechar">✕</button>
+      </header>
+
+      @if (order.vazio()) {
+        <div class="gaveta__vazio">
+          <span class="gaveta__emoji" aria-hidden="true">🥣</span>
+          <p class="gaveta__vazio-t">Seu pedido está vazio</p>
+          <p class="gaveta__vazio-d">Adicione sopas do cardápio para começar.</p>
+          <button class="btn btn--ouro" (click)="order.fecharGaveta()">Ver o cardápio</button>
+        </div>
+      } @else {
+        <ul class="itens">
+          @for (item of order.itens(); track item.soup.id) {
+            <li class="item">
+              <div class="item__bowl bowl" [style.--c1]="item.soup.cor1" [style.--c2]="item.soup.cor2"></div>
+              <div class="item__info">
+                <p class="item__nome">{{ item.soup.nome }}</p>
+                <span class="item__sub preco">{{ money(item.qtd * item.soup.preco) }}</span>
+              </div>
+              <div class="stepper">
+                <button class="stepper__btn" (click)="order.diminuir(item.soup)" aria-label="Diminuir">−</button>
+                <span class="stepper__qtd">{{ item.qtd }}</span>
+                <button class="stepper__btn" (click)="order.adicionar(item.soup)" aria-label="Aumentar">+</button>
+              </div>
+            </li>
+          }
+        </ul>
+
+        <footer class="gaveta__foot">
+          <div class="gaveta__total">
+            <span>Total</span>
+            <span class="preco gaveta__total-v">{{ money(order.totalPreco()) }}</span>
+          </div>
+          <button class="btn btn--wa btn--block" (click)="order.finalizarNoWhatsApp()">
+            <app-wa-icon /> Enviar pedido pelo WhatsApp
+          </button>
+          <button class="gaveta__limpar" (click)="order.limpar()">Limpar pedido</button>
+          <p class="gaveta__aviso">Você confere tudo no WhatsApp antes de confirmar. 😉</p>
+        </footer>
+      }
+    </aside>
+  </div>
+}

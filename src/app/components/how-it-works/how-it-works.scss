@@ -1,0 +1,36 @@
+.como { background: var(--branco); }
+.como__head { text-align: center; margin-bottom: 2.6rem; display: flex; flex-direction: column; gap: .7rem; align-items: center; }
+
+.passos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1.4rem;
+  counter-reset: passo;
+}
+.passo {
+  position: relative;
+  background: var(--creme);
+  border-radius: var(--raio);
+  padding: 2.2rem 1.4rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  border: 1.5px solid rgba(23, 35, 91, .06);
+}
+.passo__n {
+  position: absolute;
+  top: -1rem;
+  left: 1.3rem;
+  width: 2.8rem;
+  height: 2.8rem;
+  display: grid;
+  place-items: center;
+  background: var(--dourado);
+  color: var(--azul-esc);
+  border-radius: 50%;
+  font-family: var(--f-mono);
+  font-weight: 700;
+  font-size: 1.05rem;
+  box-shadow: 0 5px 0 -1px var(--dourado-esc);
+}
+.passo p { color: var(--tinta-suave); font-size: .95rem; }

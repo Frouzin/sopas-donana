@@ -1,0 +1,32 @@
+<footer id="contato" class="rodape">
+  <div class="wrap rodape__topo">
+    <div class="rodape__cta">
+      <h2>Bateu aquela vontade de sopa?</h2>
+      <p>Manda uma mensagem que a gente prepara com carinho.</p>
+      <a class="btn btn--wa" [href]="waGeral" target="_blank" rel="noopener">
+        <app-wa-icon /> Falar no WhatsApp
+      </a>
+    </div>
+
+    <div class="rodape__info">
+      <div>
+        <p class="rodape__rot">WhatsApp</p>
+        <a class="rodape__dado" [href]="waGeral" target="_blank" rel="noopener">{{ site.telefoneExibicao }}</a>
+      </div>
+      <div>
+        <p class="rodape__rot">Onde estamos</p>
+        <p class="rodape__dado">{{ site.cidade }}</p>
+      </div>
+      <div>
+        <p class="rodape__rot">Instagram</p>
+        <a class="rodape__dado" [href]="site.instagramUrl" target="_blank" rel="noopener">&#64;{{ site.instagram }}</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap rodape__base">
+    <p class="rodape__marca">🍲 Sopas <strong>Donana</strong></p>
+    <p class="rodape__nota">Mantenha refrigerado · consumir em até 3 dias após aberto</p>
+    <p class="rodape__copy">© {{ ano }} Sopas Donana · Feita com amor 🧡</p>
+  </div>
+</footer>

@@ -1,0 +1,41 @@
+<article class="card" [class.card--destaque]="soup().destaque">
+  @if (soup().destaque) {
+    <span class="selo">★ Mais pedida</span>
+  }
+
+  <div class="card__bowl">
+    <div class="bowl" [style.--c1]="soup().cor1" [style.--c2]="soup().cor2">
+      <span class="bowl__emoji" aria-hidden="true">🍲</span>
+    </div>
+  </div>
+
+  <div class="card__body">
+    <h3>{{ soup().nome }}</h3>
+    <p class="card__desc">{{ soup().descricao }}</p>
+    <p class="card__ing">{{ soup().ingredientes.join(' · ') }}</p>
+
+    @if (soup().tags?.length) {
+      <div class="card__tags">
+        @for (t of soup().tags; track t) {
+          <span class="tag">{{ t }}</span>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="card__foot">
+    <span class="preco card__preco">{{ money(soup().preco) }}</span>
+
+    @if (qtd() === 0) {
+      <button class="btn btn--ouro btn--sm" (click)="adicionar()">
+        Adicionar
+      </button>
+    } @else {
+      <div class="stepper" role="group" [attr.aria-label]="'Quantidade de ' + soup().nome">
+        <button class="stepper__btn" (click)="diminuir()" aria-label="Diminuir">−</button>
+        <span class="stepper__qtd" aria-live="polite">{{ qtd() }}</span>
+        <button class="stepper__btn" (click)="adicionar()" aria-label="Aumentar">+</button>
+      </div>
+    }
+  </div>
+</article>
