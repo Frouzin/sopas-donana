@@ -1,0 +1,18 @@
+{
+  // ============================================================
+  //  Configuração do deploy na Cloudflare (Workers · assets estáticos)
+  //  ------------------------------------------------------------
+  //  IMPORTANTE: a pasta publicada precisa ser a do BUILD do Angular,
+  //  que é  dist/sopas-donana/browser  (e NÃO apenas "dist/").
+  //  Era esse o motivo de o site abrir em branco / dar erro: a
+  //  Cloudflare estava servindo a pasta errada, sem o index.html na raiz.
+  // ============================================================
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sopas-donana",
+  "compatibility_date": "2026-08-09",
+  "assets": {
+    "directory": "./dist/sopas-donana/browser",
+    // App de página única (SPA): qualquer rota desconhecida cai no index.html
+    "not_found_handling": "single-page-application"
+  }
+}

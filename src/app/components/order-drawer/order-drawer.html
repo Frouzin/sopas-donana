@@ -17,17 +17,17 @@
         </div>
       } @else {
         <ul class="itens">
-          @for (item of order.itens(); track item.soup.id) {
+          @for (item of order.itens(); track item.soup.id + '|' + item.litragem) {
             <li class="item">
               <div class="item__bowl bowl" [style.--c1]="item.soup.cor1" [style.--c2]="item.soup.cor2"></div>
               <div class="item__info">
-                <p class="item__nome">{{ item.soup.nome }}</p>
-                <span class="item__sub preco">{{ money(item.qtd * item.soup.preco) }}</span>
+                <p class="item__nome">{{ item.soup.nome }} <span class="item__lit">· {{ rotulo[item.litragem] }}</span></p>
+                <span class="item__sub preco">{{ money(item.qtd * precoDe(item.soup, item.litragem)) }}</span>
               </div>
               <div class="stepper">
-                <button class="stepper__btn" (click)="order.diminuir(item.soup)" aria-label="Diminuir">−</button>
+                <button class="stepper__btn" (click)="order.diminuir(item.soup, item.litragem)" aria-label="Diminuir">−</button>
                 <span class="stepper__qtd">{{ item.qtd }}</span>
-                <button class="stepper__btn" (click)="order.adicionar(item.soup)" aria-label="Aumentar">+</button>
+                <button class="stepper__btn" (click)="order.adicionar(item.soup, item.litragem)" aria-label="Aumentar">+</button>
               </div>
             </li>
           }

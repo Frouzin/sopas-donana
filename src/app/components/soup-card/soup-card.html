@@ -23,8 +23,21 @@
     }
   </div>
 
+  <div class="card__sizes" role="group" [attr.aria-label]="'Tamanho de ' + soup().nome">
+    @for (op of litragens; track op.id) {
+      <button
+        type="button"
+        class="size"
+        [class.size--on]="op.id === litragem()"
+        [attr.aria-pressed]="op.id === litragem()"
+        (click)="selecionar(op.id)">
+        {{ op.rotulo }}
+      </button>
+    }
+  </div>
+
   <div class="card__foot">
-    <span class="preco card__preco">{{ money(soup().preco) }}</span>
+    <span class="preco card__preco">{{ money(precoAtual()) }}</span>
 
     @if (qtd() === 0) {
       <button class="btn btn--ouro btn--sm" (click)="adicionar()">

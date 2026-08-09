@@ -75,6 +75,7 @@
 .item__bowl::after { display: none; }
 .item__info { display: flex; flex-direction: column; gap: .1rem; min-width: 0; }
 .item__nome { font-family: var(--f-display); font-weight: 700; color: var(--azul); font-size: 1rem; line-height: 1.15; }
+.item__lit { font-family: var(--f-mono); font-weight: 700; font-size: .78rem; color: var(--tinta-suave); white-space: nowrap; }
 .item__sub { font-size: .82rem; }
 
 /* Rodapé */

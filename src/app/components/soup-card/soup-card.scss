@@ -43,6 +43,28 @@
 }
 .card__tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .1rem; }
 
+/* Seletor de tamanho (litragem) */
+.card__sizes { display: flex; flex-wrap: wrap; gap: .4rem; }
+.size {
+  font-family: var(--f-mono);
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: var(--azul);
+  background: var(--creme);
+  border: 1.5px solid rgba(23, 35, 91, .16);
+  border-radius: var(--raio-pill);
+  padding: .32rem .7rem;
+  line-height: 1;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+.size:hover { border-color: var(--dourado); }
+.size--on {
+  background: var(--azul);
+  border-color: var(--azul);
+  color: #fff;
+}
+
 .card__foot {
   display: flex;
   align-items: center;

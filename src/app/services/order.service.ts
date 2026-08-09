@@ -1,15 +1,22 @@
 import { Injectable, computed, signal } from '@angular/core';
-import { Soup } from '../models/soup';
+import { Litragem, ROTULO_LITRAGEM, Soup } from '../models/soup';
 import { SITE, money, waLink } from '../site-info';
 
 export interface ItemPedido {
   soup: Soup;
+  litragem: Litragem;
   qtd: number;
+}
+
+/** Preço de um item já considerando a litragem escolhida. */
+function precoDoItem(i: ItemPedido): number {
+  return i.soup.precos[i.litragem];
 }
 
 /**
  * Guarda o "pedido" (carrinho) do cliente com signals e monta a
- * mensagem final para o WhatsApp.
+ * mensagem final para o WhatsApp. Cada combinação de sopa + litragem
+ * é uma linha própria do pedido.
  */
 @Injectable({ providedIn: 'root' })
 export class OrderService {
@@ -23,36 +30,43 @@ export class OrderService {
     this._itens().reduce((s, i) => s + i.qtd, 0)
   );
   readonly totalPreco = computed(() =>
-    this._itens().reduce((s, i) => s + i.qtd * i.soup.preco, 0)
+    this._itens().reduce((s, i) => s + i.qtd * precoDoItem(i), 0)
   );
   readonly vazio = computed(() => this._itens().length === 0);
 
-  qtdDe(id: string): number {
-    return this._itens().find((i) => i.soup.id === id)?.qtd ?? 0;
+  /** Uma linha do pedido é identificada por sopa + litragem. */
+  private mesmoItem(i: ItemPedido, soup: Soup, litragem: Litragem): boolean {
+    return i.soup.id === soup.id && i.litragem === litragem;
   }
 
-  adicionar(soup: Soup): void {
+  qtdDe(id: string, litragem: Litragem): number {
+    return this._itens().find((i) => i.soup.id === id && i.litragem === litragem)?.qtd ?? 0;
+  }
+
+  adicionar(soup: Soup, litragem: Litragem): void {
     this._itens.update((itens) => {
-      const existe = itens.some((i) => i.soup.id === soup.id);
+      const existe = itens.some((i) => this.mesmoItem(i, soup, litragem));
       if (existe) {
         return itens.map((i) =>
-          i.soup.id === soup.id ? { ...i, qtd: i.qtd + 1 } : i
+          this.mesmoItem(i, soup, litragem) ? { ...i, qtd: i.qtd + 1 } : i
         );
       }
-      return [...itens, { soup, qtd: 1 }];
+      return [...itens, { soup, litragem, qtd: 1 }];
     });
   }
 
-  diminuir(soup: Soup): void {
+  diminuir(soup: Soup, litragem: Litragem): void {
     this._itens.update((itens) =>
       itens
-        .map((i) => (i.soup.id === soup.id ? { ...i, qtd: i.qtd - 1 } : i))
+        .map((i) => (this.mesmoItem(i, soup, litragem) ? { ...i, qtd: i.qtd - 1 } : i))
         .filter((i) => i.qtd > 0)
     );
   }
 
-  remover(soup: Soup): void {
-    this._itens.update((itens) => itens.filter((i) => i.soup.id !== soup.id));
+  remover(soup: Soup, litragem: Litragem): void {
+    this._itens.update((itens) =>
+      itens.filter((i) => !this.mesmoItem(i, soup, litragem))
+    );
   }
 
   limpar(): void {
@@ -66,7 +80,8 @@ export class OrderService {
   // ---- WhatsApp ----
   private mensagemPedido(): string {
     const linhas = this._itens().map(
-      (i) => `• ${i.qtd}x ${i.soup.nome} — ${money(i.qtd * i.soup.preco)}`
+      (i) =>
+        `• ${i.qtd}x ${i.soup.nome} (${ROTULO_LITRAGEM[i.litragem]}) — ${money(i.qtd * precoDoItem(i))}`
     );
     return [
       `Olá, ${SITE.nome}! 🍲`,
