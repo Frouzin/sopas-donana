@@ -34,13 +34,41 @@
         </ul>
 
         <footer class="gaveta__foot">
+          <div class="dados">
+            <p class="dados__titulo">🥡 Retirada no local</p>
+
+            <label class="dados__campo">
+              <span class="dados__rot">Seu nome</span>
+              <input class="dados__input" type="text" name="nome" autocomplete="name"
+                     placeholder="Como podemos te chamar?"
+                     [value]="order.nome()" (input)="order.nome.set(val($event))" />
+            </label>
+
+            <label class="dados__campo">
+              <span class="dados__rot">Celular (WhatsApp)</span>
+              <input class="dados__input" type="tel" name="celular" autocomplete="tel" inputmode="tel"
+                     placeholder="(81) 9 9999-9999"
+                     [value]="order.celular()" (input)="order.celular.set(val($event))" />
+            </label>
+
+            <label class="dados__campo">
+              <span class="dados__rot">Horário de retirada</span>
+              <input class="dados__input" type="time" name="retirada"
+                     [value]="order.retirada()" (input)="order.retirada.set(val($event))" />
+            </label>
+          </div>
+
           <div class="gaveta__total">
             <span>Total</span>
             <span class="preco gaveta__total-v">{{ money(order.totalPreco()) }}</span>
           </div>
-          <button class="btn btn--wa btn--block" (click)="order.finalizarNoWhatsApp()">
+          <button class="btn btn--wa btn--block" [disabled]="!order.podeEnviar()"
+                  (click)="order.finalizarNoWhatsApp()">
             <app-wa-icon /> Enviar pedido pelo WhatsApp
           </button>
+          @if (!order.dadosOk()) {
+            <p class="dados__aviso">Preencha nome, celular e horário de retirada para enviar.</p>
+          }
           <button class="gaveta__limpar" (click)="order.limpar()">Limpar pedido</button>
           <p class="gaveta__aviso">Você confere tudo no WhatsApp antes de confirmar. 😉</p>
         </footer>

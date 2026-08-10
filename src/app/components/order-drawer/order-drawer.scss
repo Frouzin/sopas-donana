@@ -87,6 +87,49 @@
   gap: .8rem;
   background: var(--creme-2);
 }
+
+/* Dados do cliente (retirada) */
+.dados { display: flex; flex-direction: column; gap: .55rem; }
+.dados__titulo {
+  font-family: var(--f-display);
+  font-weight: 700;
+  color: var(--azul);
+  font-size: 1rem;
+}
+.dados__campo { display: flex; flex-direction: column; gap: .22rem; }
+.dados__rot {
+  font-family: var(--f-mono);
+  font-size: .7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--tinta-suave);
+}
+.dados__input {
+  font-family: var(--f-corpo);
+  font-size: .95rem;
+  color: var(--tinta);
+  background: var(--branco);
+  border: 1.5px solid rgba(23, 35, 91, .18);
+  border-radius: var(--raio-sm);
+  padding: .58rem .7rem;
+  width: 100%;
+}
+.dados__input:focus {
+  outline: none;
+  border-color: var(--dourado);
+  box-shadow: 0 0 0 3px rgba(242, 168, 29, .18);
+}
+.dados__aviso { text-align: center; font-size: .78rem; color: var(--vermelho); }
+
+/* Botão de enviar desabilitado enquanto faltam dados */
+.btn--wa:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+  filter: grayscale(.3);
+}
 .gaveta__total { display: flex; align-items: center; justify-content: space-between; font-family: var(--f-display); font-weight: 700; color: var(--azul); font-size: 1.2rem; }
 .gaveta__total-v { font-size: 1.5rem; }
 .gaveta__limpar {

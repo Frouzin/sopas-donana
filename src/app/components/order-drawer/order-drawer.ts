@@ -20,4 +20,9 @@ export class OrderDrawer {
   protected precoDe(soup: Soup, litragem: Litragem): number {
     return soup.precos[litragem];
   }
+
+  /** Lê o valor digitado de um <input> (para atualizar os signals). */
+  protected val(e: Event): string {
+    return (e.target as HTMLInputElement).value;
+  }
 }

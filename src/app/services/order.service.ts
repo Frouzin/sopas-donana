@@ -34,6 +34,21 @@ export class OrderService {
   );
   readonly vazio = computed(() => this._itens().length === 0);
 
+  // ---- Dados do cliente (pedido de retirada) ----
+  readonly nome = signal('');
+  readonly celular = signal('');
+  /** Horário de retirada escolhido (formato "HH:MM"). */
+  readonly retirada = signal('');
+
+  /** Nome, celular e horário preenchidos o suficiente para enviar? */
+  readonly dadosOk = computed(() =>
+    this.nome().trim().length >= 2 &&
+    this.celular().replace(/\D/g, '').length >= 8 &&
+    this.retirada().trim().length > 0
+  );
+  /** Pode enviar o pedido? (tem itens e os dados do cliente estão ok) */
+  readonly podeEnviar = computed(() => !this.vazio() && this.dadosOk());
+
   /** Uma linha do pedido é identificada por sopa + litragem. */
   private mesmoItem(i: ItemPedido, soup: Soup, litragem: Litragem): boolean {
     return i.soup.id === soup.id && i.litragem === litragem;
@@ -85,20 +100,21 @@ export class OrderService {
     );
     return [
       `Olá, ${SITE.nome}! 🍲`,
-      `Quero fazer um pedido:`,
+      `Quero fazer um pedido para *retirada*:`,
       ``,
       ...linhas,
       ``,
       `*Total: ${money(this.totalPreco())}*`,
       ``,
-      `Meu nome: `,
-      `Entrega ou retirada: `,
+      `👤 Nome: ${this.nome().trim()}`,
+      `📱 Celular: ${this.celular().trim()}`,
+      `🕒 Horário de retirada: ${this.retirada().trim()}`,
     ].join('\n');
   }
 
   /** Finaliza o pedido do carrinho no WhatsApp. */
   finalizarNoWhatsApp(): void {
-    if (this.vazio()) return;
+    if (!this.podeEnviar()) return;
     window.open(waLink(this.mensagemPedido()), '_blank', 'noopener');
   }
 }
