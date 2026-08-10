@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { WaIcon } from '../wa-icon/wa-icon';
 import { OrderService } from '../../services/order.service';
 import { Litragem, ROTULO_LITRAGEM, Soup } from '../../models/soup';
-import { money } from '../../site-info';
+import { SITE, money } from '../../site-info';
 
 @Component({
   selector: 'app-order-drawer',
@@ -15,6 +15,7 @@ export class OrderDrawer {
   protected readonly order = inject(OrderService);
   protected readonly money = money;
   protected readonly rotulo = ROTULO_LITRAGEM;
+  protected readonly func = SITE.funcionamento;
 
   /** Preço unitário de uma sopa na litragem escolhida. */
   protected precoDe(soup: Soup, litragem: Litragem): number {

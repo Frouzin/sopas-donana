@@ -27,6 +27,7 @@
 }
 .rodape__dado { font-family: var(--f-display); font-size: 1.15rem; font-weight: 700; color: var(--creme); }
 a.rodape__dado:hover { color: var(--dourado-clr); }
+.rodape__horario { font-family: var(--f-mono); font-size: .9rem; font-weight: 700; color: var(--dourado-clr); margin-top: .1rem; }
 
 .rodape__base {
   border-top: 1px solid rgba(251, 243, 228, .16);

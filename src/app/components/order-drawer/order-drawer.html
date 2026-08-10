@@ -54,7 +54,9 @@
             <label class="dados__campo">
               <span class="dados__rot">Horário de retirada</span>
               <input class="dados__input" type="time" name="retirada"
+                     [min]="func.abre" [max]="func.fecha"
                      [value]="order.retirada()" (input)="order.retirada.set(val($event))" />
+              <span class="dados__dica">Funcionamento: {{ func.resumo }}</span>
             </label>
           </div>
 

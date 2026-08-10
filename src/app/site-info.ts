@@ -9,8 +9,16 @@ export const SITE = {
   cidade: 'Recife · Pernambuco',
   slogan: 'Feita com amor, para aquecer o seu dia',
   // Ajuste o @ abaixo para o Instagram real da soparia:
-  instagram: 'sopas.donana',
-  instagramUrl: 'https://instagram.com/sopas.donana',
+  instagram: 'sopasdonana',
+  instagramUrl: 'https://instagram.com/sopasdonana',
+  // Horário de funcionamento (edite aqui e reflete no site inteiro):
+  funcionamento: {
+    dias: 'Segunda a sexta',
+    horario: '17h30 às 20h',
+    resumo: 'Seg a sex · 17h30–20h',
+    abre: '17:30', // usados no seletor de horário de retirada (HH:MM)
+    fecha: '20:00',
+  },
 };
 
 /** Formata um número em reais: 22.5 → "R$ 22,50" */

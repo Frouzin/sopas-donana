@@ -120,6 +120,7 @@
   border-color: var(--dourado);
   box-shadow: 0 0 0 3px rgba(242, 168, 29, .18);
 }
+.dados__dica { font-family: var(--f-mono); font-size: .72rem; color: var(--tinta-suave); }
 .dados__aviso { text-align: center; font-size: .78rem; color: var(--vermelho); }
 
 /* Botão de enviar desabilitado enquanto faltam dados */

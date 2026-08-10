@@ -18,6 +18,11 @@
         <p class="rodape__dado">{{ site.cidade }}</p>
       </div>
       <div>
+        <p class="rodape__rot">Funcionamento</p>
+        <p class="rodape__dado">{{ site.funcionamento.dias }}</p>
+        <p class="rodape__horario">{{ site.funcionamento.horario }}</p>
+      </div>
+      <div>
         <p class="rodape__rot">Instagram</p>
         <a class="rodape__dado" [href]="site.instagramUrl" target="_blank" rel="noopener">&#64;{{ site.instagram }}</a>
       </div>
